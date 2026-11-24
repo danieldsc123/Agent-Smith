@@ -1,0 +1,20 @@
+[project]
+name = "agent-smith"
+version = "0.1.0"
+description = "Code agent for MBPP and SWE-bench"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = ["pydantic>=2,<3"]
+
+[project.scripts]
+sandbox = "agent_smith.sandbox.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["agent_mbpp", "agent_swebench"]
+
+[tool.setuptools.packages.find]
+include = ["agent_smith*"]
