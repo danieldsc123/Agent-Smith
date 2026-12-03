@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by danda-si, <teammate-login>.*
+*This project has been created as part of the 42 curriculum by danda-si, ja-alves.*
 
 # Agent Smith
 
