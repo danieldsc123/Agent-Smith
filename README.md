@@ -18,8 +18,11 @@ uv run python -m agent_swebench --help
 uv run sandbox --help
 ```
 
-These entry points currently expose their argument interfaces. Execution is
-pending. Provider credentials will come from the environment.
+The benchmark entry points expose their argument interfaces. On Linux, run
+`uv run sandbox` to try the restricted REPL. Enter `x = 2`, then
+`print(x + 3)`, and enter `exit` or send EOF to close. Pass
+`sandbox_template.json` to load worker limits from a file. Provider
+credentials will come from the environment.
 
 ## System architecture
 
@@ -41,10 +44,11 @@ sandbox will signal completion through its built-in `final_answer`.
 
 ## Sandbox design
 
-The evaluator supplies a JSON configuration. The initial design places generated
-code in an isolated worker, with an MCP client at the sandbox boundary. The
-worker should keep state across steps and enforce the configured limits.
-MCP discovery supplies the tool signatures for the model's manual.
+The REPL uses a separate Linux worker with a persistent namespace, a restricted
+Python syntax subset, a memory limit, an execution timeout, and bounded output.
+A timeout ends the session and discards its state. The initial worker supports
+basic expressions and allowlisted builtins. Configurable imports and directory
+access, MCP discovery and transports, and evaluator integration are pending.
 
 ## Tool implementation
 
